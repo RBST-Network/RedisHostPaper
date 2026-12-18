@@ -1,0 +1,25 @@
+# RedisHostPaper 1.1.17
+
+Paper/Bukkit plugin port of the recovered RedisHostVelocity 1.1.17. Uses a normal `plugin.yml` (not `paper-plugin.yml`), starts during STARTUP, and requires no Velocity plugin or external Redis daemon. Java 21 bytecode; use the JDK required by your Paper server. The declared compile-time API baseline is Paper 1.21.11, using longstanding Bukkit methods; newer Paper/Leaf builds are intended targets, not runtime-verified targets. Not a Folia port.
+
+## Build status and instructions
+
+Official build: `./gradlew clean build` or Windows `gradlew.bat clean build`. Expected `build/libs/RedisHostPaper-1.1.17.jar`. The genuine Paper API is compile-only and must not be included in the JAR. The environment could not resolve repo.papermc.io or services.gradle.org. The separately supplied **STAGING** JAR was compiled with javac 21 against local, minimal compile-only signature shims checked against Paper's API docs. The shims are not an API implementation and are not included in that JAR. Actual Paper API compilation and server startup are unverified. Build with Gradle and test on isolated Paper before production. `offline-api-check/` contains these shims for audit, not for normal Gradle builds.
+
+## Migration from Velocity
+
+1. Enter maintenance; stop all Redis-writing clients (including proxies/backends) and cleanly stop the current RedisHostVelocity instance. Do not start two independent hosts with the same logical data. Back up the entire old data directory, not just the JAR. Keep a separate backup unchanged.
+2. Copy the contents of the **actual old plugin data directory** (may be `plugins/redishost` or `plugins/RedisHostVelocity`, depending on the installation) to `plugins/RedisHostPaper/` on the chosen Paper backend. Copy config, snapshots, AOF, backups and any other persistence files. Do not delete or flush databases. Check any custom absolute paths and file permissions.
+3. Install only RedisHostPaper on that Paper server. Disable/remove the old RedisHostVelocity JAR on its proxy to prevent independent writable datasets. Leave RobblestoneRedisServer/RBSTRedisServer (cross-proxy routing) installed.
+4. Allocate a TCP port on the backend through your hosting panel/firewall. Keep the existing Redis port if possible (fresh default 2026). If any clients are remote, set redis.bind-host to the assigned reachable interface or 0.0.0.0, restrict the port to trusted source IPs/CIDRs, retain password authentication, and use a private network where possible. RESP is plaintext, not TLS. Do not expose Redis publicly.
+5. Keep the existing password, database count, per-client database selections, key prefixes, and persistence settings. Fresh configs bind to loopback and refuse startup with the placeholder/empty password when authentication is enabled. Set a strong password and restart. Existing explicit bind settings are retained.
+6. Start the Paper host first. Check `/redishost status`, wait for `ready`, then `/redishost velenorcheck`. Point every Redis client (including the remaining proxy router, RegionSync, quests and auction integrations) at the new backend endpoint; retain their original database selections. Restart/reconnect them after host recovery. STARTUP loads the host before normal POSTWORLD plugins, but async recovery can still return LOADING; if co-located clients do not retry, configure their startup ordering/retries or explicitly use synchronous recovery (can delay server startup).
+7. Verify representative balances, clan data, auction locks and reward receipts with staging test accounts. Test remote connectivity, a clean restart and a consistent backup. Monitor JVM heap, GC, tick time, disk space, and reconnects. A gameplay backend restart now disconnects every Redis client; a dedicated stable Paper instance is preferable to a frequently restarted gameplay instance.
+
+## Administration
+
+`/redishost status`, `/redishost save`, `/redishost backup`, `/redishost reload`, `/redishost velenorcheck`, `/redishost bountycheck`, `/redishost help`. Alias `/redisserver`; permission `redishost.admin` defaults to operators. Commands use a bounded serialized off-tick worker, and replies are scheduled back to the main server thread. The adapter blocks new work during shutdown, drains in-flight work, and then closes the Redis server. Clean shutdown may wait for a configured recovery delay or long disk operations; do not forcibly kill the JVM or hot-reload plugins. No new Redis script support was added. RedisValue class/package names and existing persistence layouts are retained for migration. Historical release notes and `README-VELOCITY-BASELINE.md` refer to the old Velocity edition and are not current deployment instructions.
+
+## Tests
+
+See `test-results/PAPER-PORT-validation.txt`. All nine original regression programs passed under the port. The migration test uses an original baseline-generated snapshot and AOF, tests authentication and DB 3, and verifies restart after stopping during delayed async recovery. Actual Paper lifecycle and command registration require runtime staging.
