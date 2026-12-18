@@ -1,0 +1,1 @@
+return {'RBST_CLAN_PROBE',redis.call('TYPE',KEYS[1]).ok,{1,2}}

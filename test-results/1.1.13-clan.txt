@@ -1,0 +1,2 @@
+PASS: 67 clan protocol, membership, authorization, replay, snapshot, AOF recovery assertions
+PASS: actual R9 RedisSyncClient AUTH/SELECT/PING/probe/SCAN/SET NX/fence initialization/CREATE/nested snapshot over TCP

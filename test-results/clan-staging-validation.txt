@@ -1,0 +1,4 @@
+PASS: 67 clan protocol, membership, authorization, replay, snapshot, AOF recovery assertions
+PASS: actual R9 RedisSyncClient AUTH/SELECT/PING/probe/SCAN/SET NX/fence initialization/CREATE/nested snapshot over TCP
+PASS: 3 exact scripts; SCRIPT LOAD/EXISTS/FLUSH/EVALSHA; TTL; token; SOLD scope; races; AOF; restart
+PASS: real socket RESP2 SCRIPT LOAD + EVALSHA lock single-winner + HGET

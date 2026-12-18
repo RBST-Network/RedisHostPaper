@@ -1,0 +1,25 @@
+RedisHostVelocity 1.1.15 — isolated validation
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+PASS: 12 exact RegionSync 1.2.8 compiled Java script constants
+PASS: 101 RegionSync 1.2.8 datastore assertions (recovery, categories, cooldown, receipts, snapshot, rejection, contention, AOF replay)
+PASS: 5 TCP RESP2 RegionSync assertions
+=== net.redishost.velocity.AuctionScriptIntegrationTest ===
+PASS: 3 exact scripts; SCRIPT LOAD/EXISTS/FLUSH/EVALSHA; TTL; token; SOLD scope; races; AOF; restart
+=== net.redishost.velocity.AuctionScriptTcpTest ===
+PASS: real socket RESP2 SCRIPT LOAD + EVALSHA lock single-winner + HGET
+=== net.redishost.velocity.ClanScriptIntegrationTest ===
+PASS: 67 clan protocol, membership, authorization, replay, snapshot, AOF recovery assertions
+=== net.robblestone.rbstsync.ClanR9TcpTest ===
+PASS: actual R9 RedisSyncClient AUTH/SELECT/PING/probe/SCAN/SET NX/fence initialization/CREATE/nested snapshot over TCP
+=== net.redishost.velocity.QuestScriptIntegrationTest ===
+PASS: 49 quest assertions: currency fences, snapshots, exact allowlist, atomic clan receipts, concurrent duplicates, raw AOF replay
+=== net.redishost.velocity.ProxyScriptIntegrationTest ===
+PASS: 75 proxy script assertions (exact allowlist, ownership, TTL, contention, raw AOF recovery)
+PASS: real TCP RESP2 caller script compatibility (9 assertions)
+Full Gradle build: BLOCKED (services.gradle.org DNS resolution); no deployable plugin JAR produced.
+Downloading https://services.gradle.org/distributions/gradle-9.3.0-bin.zip
+
+Exception in thread "main" java.net.UnknownHostException: services.gradle.org
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567)

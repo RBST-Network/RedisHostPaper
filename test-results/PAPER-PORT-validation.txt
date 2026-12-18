@@ -1,0 +1,27 @@
+==== net.redishost.velocity.AuctionScriptIntegrationTest
+PASS: 3 exact scripts; SCRIPT LOAD/EXISTS/FLUSH/EVALSHA; TTL; token; SOLD scope; races; AOF; restart
+==== net.redishost.velocity.AuctionScriptTcpTest
+PASS: real socket RESP2 SCRIPT LOAD + EVALSHA lock single-winner + HGET
+==== net.redishost.velocity.ClanScriptIntegrationTest
+PASS: 67 clan protocol, membership, authorization, replay, snapshot, AOF recovery assertions
+==== net.robblestone.rbstsync.ClanR9TcpTest
+PASS: actual R9 RedisSyncClient AUTH/SELECT/PING/probe/SCAN/SET NX/fence initialization/CREATE/nested snapshot over TCP
+==== net.redishost.velocity.ProxyScriptIntegrationTest
+PASS: 75 proxy script assertions (exact allowlist, ownership, TTL, contention, raw AOF recovery)
+PASS: real TCP RESP2 caller script compatibility (9 assertions)
+==== net.redishost.velocity.QuestScriptIntegrationTest
+PASS: 51 quest assertions: currency fences, snapshots, exact allowlist, atomic clan receipts, concurrent duplicates, raw AOF replay
+==== net.robblestone.rbstsync.RegionSync128ExactScriptsTest
+PASS: 13 exact RegionSync 1.2.8 compiled Java script constants
+==== net.redishost.velocity.RegionSync128IntegrationTest
+PASS: 107 RegionSync 1.2.8 datastore assertions (recovery, categories, cooldown, receipts, snapshot, rejection, contention, AOF replay)
+PASS: 5 TCP RESP2 RegionSync assertions
+==== net.redishost.velocity.DiscordClaimIntegrationTest
+PASS: 94 Discord claim assertions (exact EVAL, Java/Bedrock, history, validation, contention, AOF replay, TCP)
+PASS: original Velocity 1.1.17 core produced AOF and Java snapshot
+PASS: Paper port reads original AOF, authenticates and retains DB 3 data
+PASS: Paper port deserializes original Velocity Java snapshot
+PASS: disable during delayed recovery, subsequent restart, and listener release
+PASS: full Java 21 source compiled against local Bukkit signature shims, JAR produced with plugin.yml and no embedded shims/Velocity API classes
+BLOCKED: genuine Paper API dependency and Gradle distribution unavailable (DNS); no real Paper/Leaf server runtime or plugin lifecycle test performed.
+No production access, data or configuration modified.

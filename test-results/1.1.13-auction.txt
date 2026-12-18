@@ -1,0 +1,2 @@
+PASS: 3 exact scripts; SCRIPT LOAD/EXISTS/FLUSH/EVALSHA; TTL; token; SOLD scope; races; AOF; restart
+PASS: real socket RESP2 SCRIPT LOAD + EVALSHA lock single-winner + HGET

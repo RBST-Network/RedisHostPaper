@@ -1,0 +1,79 @@
+# RedisHostVelocity 1.1.11 - Season Velenor + automatic backups + IP allowlist + connection stability
+redis:
+  bind-host: "0.0.0.0"
+  port: 25738
+  password: "REPLACE_WITH_A_NEW_LONG_RANDOM_PASSWORD"
+  databases: 16
+
+  # More than enough for the RBST backends while limiting reconnect floods.
+  max-clients: 2048
+  client-threads: 16
+  accept-backlog: 2048
+
+  tcp-no-delay: true
+  tcp-keepalive: true
+  tcp-keepalive-idle-seconds: 30
+  tcp-keepalive-interval-seconds: 10
+  tcp-keepalive-count: 3
+
+  socket-receive-buffer-bytes: 262144
+  socket-send-buffer-bytes: 262144
+
+  # Leave at 0 so RedisHost does not intentionally close idle pooled connections.
+  idle-timeout-seconds: 0
+
+persistence:
+  use-aof: true
+  appendfsync: "everysec"
+
+  snapshot-enabled: true
+  snapshot-interval-seconds: 120
+  snapshot-min-changes: 500
+
+  aof-rewrite-min-changes: 10000
+  aof-auto-rewrite-enabled: true
+  aof-auto-rewrite-min-size-mb: 128
+  aof-auto-rewrite-min-changes: 2000
+  aof-auto-rewrite-cooldown-seconds: 600
+  aof-log-select-on-change-only: true
+  aof-skip-noop-writes: true
+
+  # Keep these matching your current files so existing data loads.
+  snapshot-file: "dump.rdbst.gz"
+  aof-file: "appendonly.rbst.aof"
+
+backups:
+  enabled: true
+  interval-hours: 12
+  retention-days: 3
+  directory: "backups"
+
+safety:
+  require-password: true
+  maxmemory-mb: 512
+  maxmemory-policy: "noeviction"
+
+  # REQUIRED TO ENABLE THE CONNECTION GUARD:
+  # Add every server's real outbound/NAT source IP. Connections from all other
+  # addresses are closed before they consume a Redis client slot.
+  # Exact IPv4/IPv6 addresses and CIDR ranges are supported.
+  # Keep this empty only while discovering the correct source IPs.
+  allowed-ips:
+    # - "127.0.0.1"
+    # - "YOUR_HUB_OUTBOUND_IP"
+    # - "YOUR_NA_PROXY_OR_BACKEND_OUTBOUND_IP"
+    # - "YOUR_EU_PROXY_OR_BACKEND_OUTBOUND_IP"
+
+debug:
+  enabled: false
+
+recovery:
+  async-startup-load: true
+  compact-after-startup-recovery: false
+  aof-replay-progress-lines: 50000
+
+  # Recovery starts immediately; no intentional reconnect storm for 30 seconds.
+  aof-startup-delay-seconds: 0
+
+  aof-replay-yield-lines: 5000
+  aof-replay-yield-millis: 5

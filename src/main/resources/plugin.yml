@@ -1,0 +1,16 @@
+name: RedisHostPaper
+version: 1.1.17
+main: net.redishost.velocity.RedisHostPlugin
+api-version: '1.21'
+load: STARTUP
+description: Embedded Redis-compatible TCP host for RBST Network
+commands:
+  redishost:
+    description: Manage the embedded Redis host
+    usage: /redishost help
+    aliases: [redisserver]
+    permission: redishost.admin
+permissions:
+  redishost.admin:
+    description: Administer RedisHostPaper
+    default: op
