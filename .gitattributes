@@ -1,0 +1,2 @@
+# Redis script hashes and exact-byte fixtures must match on Windows and Linux.
+*.lua text eol=lf
